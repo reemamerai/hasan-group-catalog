@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react';
 
-const SHEET_ID = '1u0DEJZB06057hRMqhvbiAS3PrxgEYkRiN3PG4zcA4nA';
-
 function Catalog() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -14,41 +12,33 @@ function Catalog() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await fetch(`https://opensheet.elk.sh/${SHEET_ID}/Sheet1`);
+        const res = await fetch('http://localhost:5000/api/products');
         const data = await res.json();
         
-        const cleanedData = data.map((item: any) => {
-          // البحث عن القسم في كل الأعمدة المحتملة
-          const cat = (item.type || item.category || '').trim();
-          const sub = (item.subcategory || '').trim();
-          const desc = (item.description || '').trim();
-          
-          // إذا كان القسم فارغاً، نحاول البحث في الوصف
-          let finalCat = cat;
-          if (!finalCat) {
-            if (desc.includes('لاصق') || desc.includes('نهر') || desc.includes('روكس') || desc.includes('فكس')) {
-              finalCat = 'adhesive';
-            } else if (desc.includes('روبة') || desc.includes('كونكس') || desc.includes('فيترا')) {
-              finalCat = 'grout';
+        if (data.success) {
+          const cleanedData = data.products.map((item: any) => {
+            const cat = (item.category || '').trim();
+            const desc = (item.description || '').trim();
+            
+            let finalCat = cat;
+            if (!finalCat) {
+              if (desc.includes('لاصق')) finalCat = 'adhesive';
+              else if (desc.includes('روبة')) finalCat = 'grout';
             }
-          }
 
-          // البحث عن المقاس
-          let finalSize = (item.size || '').trim();
-          if (!finalSize && cat.includes('*')) {
-            finalSize = cat;
-          }
-
-          return {
-            ...item,
-            categoryName: finalCat,
-            sizeName: finalSize,
-            subcategoryName: sub,
-            fullDescription: desc || 'منتج عالي الجودة',
-          };
-        });
-        
-        setProducts(cleanedData);
+            return {
+              ...item,
+              categoryName: finalCat,
+              sizeName: (item.size || '').trim(),
+              subcategoryName: (item.subcategory || '').trim(),
+              fullDescription: desc || 'منتج عالي الجودة',
+              code: item.name || 'بدون اسم',
+            };
+          });
+          setProducts(cleanedData);
+        } else {
+          setProducts([]);
+        }
         setLoading(false);
       } catch (err) {
         console.error(err);
@@ -61,26 +51,27 @@ function Catalog() {
   const uniqueSubcategories = ['all', ...new Set(
     products.filter(p => p.categoryName.includes('sanitary')).map(p => p.subcategoryName).filter(Boolean)
   )];
-const uniqueSizes = ['all', ...new Set(
-  products
-    .filter(p => p.categoryName.includes(category)) // ← نفلتر حسب القسم الحالي
-    .map(p => p.sizeName)
-    .filter(Boolean)
-)];
 
+  const uniqueSizes = ['all', ...new Set(
+    products
+      .filter(p => p.categoryName.includes(category))
+      .map(p => p.sizeName)
+      .filter(Boolean)
+  )];
+
+  // ✅ قائمة الأقسام (بدون أيقونات، فقط النص)
   const categories = [
-    { key: 'all', label: 'الكل', icon: '🏠' },
-    { key: 'porcelain', label: 'بورسلان', icon: '◼️' },
-    { key: 'ceramic', label: 'سيراميك', icon: '🔲' },
-    { key: 'sanitary', label: 'صحية', icon: '🚿' },
-    { key: 'adhesive_grout', label: 'لاصق وروبة', icon: '🧴' },
+    { key: 'all', label: 'الكل' },
+    { key: 'porcelain', label: 'بورسلان' },
+    { key: 'ceramic', label: 'سيراميك' },
+    { key: 'sanitary', label: 'صحية' },
+    { key: 'adhesive_grout', label: 'لاصق وروبة' },
   ];
 
   const showSize = category === 'ceramic' || category === 'porcelain';
   const showSubcategory = category === 'sanitary';
 
   const filteredProducts = products.filter((p) => {
-    // 1. فلترة القسم
     if (category !== 'all') {
       if (category === 'adhesive_grout') {
         if (!p.categoryName.includes('adhesive') && !p.categoryName.includes('grout')) return false;
@@ -88,30 +79,25 @@ const uniqueSizes = ['all', ...new Set(
         return false;
       }
     }
-
-    // 2. فلترة القسم الفرعي
     if (showSubcategory && subcategory !== 'all') {
       if (!p.subcategoryName || !p.subcategoryName.includes(subcategory)) return false;
     }
-
-    // 3. فلترة المقاس
     if (showSize && size !== 'all') {
       if (!p.sizeName || !p.sizeName.includes(size)) return false;
     }
-
     return true;
   });
 
   const getImageUrl = (url: string) => {
     if (!url) return 'https://via.placeholder.com/400x400?text=No+Image';
-    return url;
+    if (url.startsWith('http')) return url;
+    return `http://localhost:5000${url}`;
   };
 
   if (loading) return <div className="text-center py-20 text-xl font-bold text-gold">جاري تحميل المنتجات...</div>;
 
   return (
     <div className="min-h-[80vh] bg-gradient-to-b from-amber-50 via-white to-amber-50 relative">
-      {/* الهيدر */}
       <div className="relative py-20 px-6 text-center bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100 overflow-hidden">
         <div className="relative z-10 max-w-3xl mx-auto">
           <p className="text-amber-700 tracking-[0.3em] text-sm mb-4 font-semibold">HASAN GROUP</p>
@@ -122,21 +108,20 @@ const uniqueSizes = ['all', ...new Set(
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-10">
-        {/* أزرار الأقسام */}
+        {/* ✅ أزرار الأقسام (الظل الملون) */}
         <div className="mb-8 text-center">
           <div className="flex flex-wrap justify-center gap-3">
             {categories.map((c) => (
               <button
                 key={c.key}
                 onClick={() => { setCategory(c.key); setSize('all'); setSubcategory('all'); }}
-                className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2 ${
+                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
                   category === c.key
-                    ? 'bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-white shadow-xl scale-105'
-                    : 'bg-white text-gray-700 hover:bg-amber-50 border-2 border-amber-200'
+                    ? 'bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-white shadow-lg shadow-[#D4AF37]/40'
+                    : 'bg-white text-gray-700 shadow-md hover:shadow-lg hover:shadow-[#D4AF37]/20 border border-gray-100'
                 }`}
               >
-                <span>{c.icon}</span>
-                <span>{c.label}</span>
+                {c.label}
               </button>
             ))}
           </div>
@@ -152,7 +137,7 @@ const uniqueSizes = ['all', ...new Set(
                   key={s}
                   onClick={() => setSize(s)}
                   className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                    size === s ? 'bg-[#D4AF37] text-white' : 'bg-gray-50 text-gray-700 border'
+                    size === s ? 'bg-[#D4AF37] text-white shadow-md' : 'bg-gray-50 text-gray-700 border hover:bg-amber-50'
                   }`}
                 >
                   {s === 'all' ? 'الكل' : s}
@@ -172,7 +157,7 @@ const uniqueSizes = ['all', ...new Set(
                   key={sub}
                   onClick={() => setSubcategory(sub)}
                   className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                    subcategory === sub ? 'bg-[#D4AF37] text-white' : 'bg-gray-50 text-gray-700 border'
+                    subcategory === sub ? 'bg-[#D4AF37] text-white shadow-md' : 'bg-gray-50 text-gray-700 border hover:bg-amber-50'
                   }`}
                 >
                   {sub === 'all' ? 'الكل' : sub}
@@ -182,7 +167,6 @@ const uniqueSizes = ['all', ...new Set(
           </div>
         )}
 
-        {/* عدد النتائج */}
         <p className="text-center text-gray-500 text-sm mb-8">
           عدد المنتجات: <span className="font-bold text-[#D4AF37]">{filteredProducts.length}</span>
         </p>
@@ -206,7 +190,12 @@ const uniqueSizes = ['all', ...new Set(
                 </div>
               </div>
               <div className="p-5">
-                <h3 className="text-lg font-bold text-gray-800 mb-2">{product.code || 'بدون كود'}</h3>
+                <h3 className="text-lg font-bold text-gray-800 mb-2">{product.code}</h3>
+                {product.type && product.type !== '-' && (
+                  <p className="text-xs text-gold-dark font-semibold mb-1">
+                    النوع: {product.type}
+                  </p>
+                )}
                 <p className="text-sm text-gray-500 line-clamp-2">{product.fullDescription}</p>
               </div>
             </div>
@@ -214,7 +203,7 @@ const uniqueSizes = ['all', ...new Set(
         </div>
       </div>
 
-            {/* النافذة المنبثقة */}
+      {/* النافذة المنبثقة */}
       {selectedProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedProduct(null)}>
           <div 
@@ -228,7 +217,6 @@ const uniqueSizes = ['all', ...new Set(
               ✕
             </button>
             
-            {/* جزء الصورة */}
             <div className="w-full md:w-1/2 bg-gray-100 flex items-center justify-center p-4">
               <img 
                 src={getImageUrl(selectedProduct.image)} 
@@ -237,12 +225,16 @@ const uniqueSizes = ['all', ...new Set(
               />
             </div>
 
-            {/* جزء التفاصيل */}
             <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
               <span className="text-sm font-bold text-[#D4AF37] bg-amber-50 px-3 py-1 rounded-full w-fit mb-4">
                 {selectedProduct.subcategoryName || selectedProduct.categoryName}
               </span>
               <h2 className="text-3xl font-bold text-gray-800 mb-2">{selectedProduct.code}</h2>
+              {selectedProduct.type && selectedProduct.type !== '-' && (
+                <p className="text-sm text-gold-dark font-semibold mb-4">
+                  النوع: {selectedProduct.type}
+                </p>
+              )}
               <p className="text-gray-600 mb-6 leading-relaxed text-lg">{selectedProduct.fullDescription}</p>
               <a
                 href={`https://wa.me/963996604258?text=مرحباً، أريد الاستفسار عن: ${selectedProduct.code}`}
