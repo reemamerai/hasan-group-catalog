@@ -12,11 +12,12 @@ function Catalog() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/products');
+       const res = await fetch('/products.json');
         const data = await res.json();
         
-        if (data.success) {
-          const cleanedData = data.products.map((item: any) => {
+       const list = Array.isArray(data) ? data : data.products;
+          if (list) {
+            const cleanedData = list.map((item: any) => {
             const cat = (item.category || '').trim();
             const desc = (item.description || '').trim();
             
@@ -32,8 +33,7 @@ function Catalog() {
               sizeName: (item.size || '').trim(),
               subcategoryName: (item.subcategory || '').trim(),
               fullDescription: desc || 'منتج عالي الجودة',
-              code: item.name || 'بدون اسم',
-            };
+              code: item.code ? item.code : item.name,              };
           });
           setProducts(cleanedData);
         } else {
@@ -91,7 +91,7 @@ function Catalog() {
   const getImageUrl = (url: string) => {
     if (!url) return 'https://via.placeholder.com/400x400?text=No+Image';
     if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
+    return url;
   };
 
   if (loading) return <div className="text-center py-20 text-xl font-bold text-gold">جاري تحميل المنتجات...</div>;
