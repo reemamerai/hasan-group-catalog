@@ -68,10 +68,10 @@ function Home() {
             <span className="font-bold text-gray-900">شركة بنيان السعودية (Bunyan)</span> - جودة سعودية عالية.
           </li>
           <li>
-            <span className="font-bold text-gray-900">شركة هانغ كانغ الصينية (Hang Kang)</span> - تصاميم عصرية.
+            <span className="font-bold text-gray-900">شركة وانغ كانغ الصينية (Hang Kang)</span> - تصاميم عصرية.
           </li>
           <li>
-            <span className="font-bold text-gray-900">شركة الخليج (Gulf)</span> - أدوات صحية فاخرة.
+            <span className="font-bold text-gray-900">شركة أسد الخليج (Gulf)</span> - أدوات صحية فاخرة.
           </li>
         </ul>
 
