@@ -44,22 +44,17 @@ function Home() {
       <div className="w-20 h-1 bg-[#D4AF37] mx-auto rounded"></div>
     </div>
 
-    {/* المستطيل الفاخر */}
     <div className="bg-amber-50/50 border border-amber-200 rounded-3xl p-8 md:p-12 shadow-lg relative overflow-hidden">
       
-      {/* زخرفة خلفية (اختياري) */}
       <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37] opacity-5 rounded-bl-full"></div>
       <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#D4AF37] opacity-5 rounded-tr-full"></div>
 
-      {/* النص: يبدأ من اليمين */}
       <div className="space-y-6 relative z-10">
         
-        {/* 1. التعريف بالشركة */}
         <p dir="rtl" className="text-lg leading-loose text-gray-800 text-right">
           تأسست شركة <span className="font-bold text-[#B8860B]">حسن غروب</span> لتكون رائدة في مجال توريد مستلزمات البناء والتشطيب. نحن نفخر بكوننا وكيلاً معتمداً لأكبر وأعرق الشركات العالمية، حيث نتعامل مع:
         </p>
 
-        {/* 2. الشركات (الوكلاء) */}
         <ul dir="rtl" className="list-disc space-y-3 text-gray-700 text-lg leading-loose pr-6 text-right">
           <li>
             <span className="font-bold text-gray-900">شركة فوجيان الصينية (Fujian)</span> - رائدة صناعة السيراميك والبورسلان.
@@ -75,7 +70,6 @@ function Home() {
           </li>
         </ul>
 
-        {/* 3. بيع الجملة والمفرق */}
         <p dir="rtl" className="text-lg leading-loose text-gray-800 text-right">
           نوفر خدماتنا بيعاً بالجملة والمفرق لتلبية احتياجات جميع العملاء، مع فريق متخصص يهدف إلى تحويل منزلك إلى تحفة فنية.
         </p>
@@ -90,24 +84,77 @@ function Home() {
           <h2 className="text-4xl font-bold text-gray-800 text-center mb-4">أقسامنا</h2>
           <div className="w-20 h-1 bg-gold mx-auto mb-12 rounded"></div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {[
-              { title: 'بورسلان', desc: 'متانة وفخامة تدوم طويلاً', icon: '◼️', path: '/products' },
-              { title: 'سيراميك', desc: 'أرضيات وجدران بتصاميم عصرية', icon: '🔲', path: '/products' },
-              { title: 'صحية', desc: 'أطقم حمامات ومجالس ومغاسل', icon: '🚿', path: '/products' },
-              { title: 'لاصق و روبة ', desc: 'أجود أنواع اللاصق و الروبة العالمي', icon: '🧴', path: '/products' },
-            ].map((cat) => (
-              <Link
-                key={cat.title}
-                to={cat.path}
-                className="bg-white p-8 rounded-xl text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-gold group"
-              >
-                <div className="text-4xl mb-4">{cat.icon}</div>
-                <h3 className="text-2xl font-bold text-gold-dark mb-3 group-hover:text-gold transition">
-                  {cat.title}
-                </h3>
-                <p className="text-gray-600 text-sm">{cat.desc}</p>
-              </Link>
-            ))}
+          {[
+  { 
+    title: 'بورسلان', 
+    desc: 'متانة وفخامة تدوم طويلاً', 
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+      </svg>
+    ),
+    path: '/products' 
+  },
+  { 
+    title: 'سيراميك', 
+    desc: 'أرضيات وجدران بتصاميم عصرية', 
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+    ),
+    path: '/products' 
+  },
+  { 
+    title: 'صحية', 
+    desc: 'أطقم حمامات ومجالس ومغاسل', 
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+      </svg>
+    ),
+    path: '/products' 
+  },
+  { 
+    title: 'لاصق وروبة', 
+    desc: 'أجود أنواع اللاصق والروبة العالمي', 
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+    ),
+    path: '/products' 
+  },
+].map((cat) => (
+  <Link
+    key={cat.title}
+    to={cat.path}
+    className="bg-white p-8 rounded-2xl text-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-amber-100 hover:border-[#D4AF37] group relative overflow-hidden"
+  >
+    <div className="absolute inset-0 bg-gradient-to-br from-amber-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+    
+  
+    <div className="relative z-10 w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B8860B] flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:shadow-xl transition-all duration-500">
+      {cat.icon}
+    </div>
+
+    <h3 className="relative z-10 text-2xl font-bold text-gray-800 mb-2 group-hover:text-[#B8860B] transition-colors duration-300">
+      {cat.title}
+    </h3>
+
+    <p className="relative z-10 text-gray-500 text-sm leading-relaxed">
+      {cat.desc}
+    </p>
+
+    <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center"></div>
+  </Link>
+))}
+
           </div>
         </div>
       </section>
