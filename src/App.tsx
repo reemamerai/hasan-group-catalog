@@ -240,8 +240,9 @@ function App() {
                   </svg>
                 </a>
 
+
                 <a
-                  href="https://wa.me/963990748314"
+                  href="https://wa.me/963996604258"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
