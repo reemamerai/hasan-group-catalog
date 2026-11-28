@@ -198,7 +198,7 @@ function App() {
               <ul className="space-y-3 text-sm">
                 <li className="flex items-center gap-2">
                   <span>📞</span>
-                  <a href="tel:+963990748314" className="hover:text-[#D4AF37] transition" dir="ltr">
+                  <a href="tel:+963996604258" className="hover:text-[#D4AF37] transition" dir="ltr">
                     +963 954524972 <br/> +963 996604258 
                   </a>
                 </li>
